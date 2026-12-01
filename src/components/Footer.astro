@@ -5,18 +5,18 @@ import { SITE, SOCIALS } from "@consts";
 import BackToTop from "@components/BackToTop.astro";
 ---
 
-<footer class="animate">
+<footer class="site-footer animate">
   <Container>
-    <div class="relative">
-      <div class="absolute right-0 -top-20">
+    <div class="back-to-top-slot">
+      <div>
         <BackToTop />
       </div>
     </div>
-    <div class="flex justify-between items-center">
-      <div class="flex flex-wrap gap-x-2 items-center">
+    <div class="split">
+      <div class="socials">
         <span>&copy; {new Date().getFullYear()} {`/`} {SITE.NAME}</span>
         {SOCIALS.map(SOCIAL => (
-          <span class="flex gap-x-1 items-center">
+          <span>
             <span>/</span>
             <Link href={SOCIAL.HREF} external aria-label={`${SITE.NAME} on ${SOCIAL.NAME}`}>
               {SOCIAL.NAME}
@@ -27,7 +27,7 @@ import BackToTop from "@components/BackToTop.astro";
       <button
         id="theme-toggle"
         aria-label="Toggle theme"
-        class="group size-8 flex items-center justify-center rounded-full relative"
+        class="theme-toggle"
       >
         <svg
           id="sun-icon"
@@ -40,7 +40,6 @@ import BackToTop from "@components/BackToTop.astro";
           stroke-width="1.5"
           stroke-linecap="round"
           stroke-linejoin="round"
-          class="absolute transition-all duration-300 ease-in-out group-hover:stroke-black group-hover:dark:stroke-white"
         >
           <circle cx="12" cy="12" r="5"></circle>
           <line x1="12" y1="1" x2="12" y2="3"></line>
@@ -63,7 +62,6 @@ import BackToTop from "@components/BackToTop.astro";
           stroke-width="1.5"
           stroke-linecap="round"
           stroke-linejoin="round"
-          class="absolute transition-all duration-300 ease-in-out group-hover:stroke-black group-hover:dark:stroke-white"
         >
           <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
         </svg>

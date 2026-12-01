@@ -17,17 +17,17 @@ const projects = (await getCollection("projects"))
 
 <PageLayout title={HOME.TITLE} description={HOME.DESCRIPTION}>
   <Container>
-    <div class="space-y-16">
+    <div class="stack stack-xl">
       <section>
-        <div class="flex flex-col md:flex-row md:items-start md:gap-8">
+        <div class="hero">
           <Image
             src={profilePhoto}
             alt="Pedro Marin Sekine"
             width={320}
             height={320}
-            class="animate rounded-2xl w-32 h-32 md:w-40 md:h-40 object-cover mx-auto md:mx-0 mb-6 md:mb-0 shrink-0"
+            class="animate hero-photo"
           />
-          <div class="space-y-4">
+          <div class="stack">
             <p class="animate">
               I work at the intersection of <strong>design, technology, and communication</strong>. Not the world's best at any one of them — but the combination is where interesting things happen.
             </p>
@@ -38,16 +38,16 @@ const projects = (await getCollection("projects"))
         </div>
       </section>
 
-      <section class="animate space-y-6">
-        <div class="flex flex-wrap gap-y-2 items-center justify-between">
-          <h5 class="font-semibold text-black dark:text-white">
+      <section class="animate stack stack-md">
+        <div class="split">
+          <h2 class="title">
             Recent projects
-          </h5>
+          </h2>
           <Link href="/projects">
             See all projects
           </Link>
         </div>
-        <ul class="flex flex-col gap-4">
+        <ul class="list">
           {projects.map(project => (
             <li>
               <ArrowCard entry={project} />

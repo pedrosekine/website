@@ -1,81 +1,699 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+/*
+ * pedrosekine.com: all styles, no framework.
+ *
+ * Theme: `html` carries `color-scheme: light`, `html.dark` carries
+ * `color-scheme: dark` (toggled by the script in Head.astro), and every
+ * colour token below picks its value with light-dark().
+ */
 
-html {
-  overflow-y: scroll;
-  color-scheme: light;
+/* Later layers win: components (spacing, links) must override prose. */
+@layer reset, base, prose, components;
+
+/* ------------------------------------------------------------------ tokens */
+
+:root {
+  --font-sans: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji",
+    "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    "Liberation Mono", "Courier New", monospace;
+
+  /* Accent: olive #65743a, olive-light #7a8b5a (used in ::selection). */
+  --bg: light-dark(#f5f5f4, #1c1917);
+  --text: light-dark(rgb(0 0 0 / 0.5), rgb(255 255 255 / 0.75));
+  --text-strong: light-dark(#000, #fff);
+  --border: light-dark(rgb(0 0 0 / 0.15), rgb(255 255 255 / 0.2));
+  --hover-bg: light-dark(rgb(0 0 0 / 0.05), rgb(255 255 255 / 0.05));
+  --underline: light-dark(rgb(0 0 0 / 0.15), rgb(255 255 255 / 0.3));
+  --underline-hover: light-dark(rgb(0 0 0 / 0.25), rgb(255 255 255 / 0.5));
+  --header-bg: light-dark(rgb(245 245 244 / 0.75), rgb(28 25 23 / 0.25));
+
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --text-sm: 0.875rem;
+  --text-sm-lh: 1.25rem;
 }
 
-::selection {
-  @apply bg-olive/20 text-black;
-}
+/* ------------------------------------------------------------------- reset */
 
-html.dark ::selection {
-  @apply bg-olive-light/25 text-white;
-}
-
-html.dark {
-  color-scheme: dark;
-}
-
-html,
-body {
-  @apply size-full;
-}
-
-body {
-  @apply font-sans antialiased;
-  @apply flex flex-col;
-  @apply bg-stone-100 dark:bg-stone-900;
-  @apply text-black/50 dark:text-white/75;
-}
-
-header {
-  @apply fixed top-0 left-0 right-0 z-50 py-5;
-  @apply bg-stone-100/75 dark:bg-stone-900/25;
-  @apply backdrop-blur-sm saturate-200;
-}
-
-main {
-  @apply flex-1 py-32;
-}
-
-footer {
-  @apply py-5 text-sm;
-}
-
-article {
-  @apply max-w-full prose dark:prose-invert prose-img:mx-auto prose-img:my-auto;
-  @apply prose-headings:font-semibold prose-p:font-sans;
-  @apply prose-headings:text-black prose-headings:dark:text-white;
-}
-
-@layer utilities {
-  article a {
-    @apply font-sans text-current underline underline-offset-2;
-    @apply decoration-black/15 dark:decoration-white/30;
-    @apply transition-colors duration-300 ease-in-out;
+@layer reset {
+  *,
+  ::before,
+  ::after {
+    box-sizing: border-box;
+    border: 0 solid;
   }
-  article a:hover {
-    @apply text-black dark:text-white;
-    @apply decoration-black/25 dark:decoration-white/50;
+
+  html {
+    line-height: 1.5;
+    -webkit-text-size-adjust: 100%;
+    tab-size: 4;
+    font-family: var(--font-sans);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    line-height: inherit;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-size: inherit;
+    font-weight: inherit;
+  }
+
+  blockquote, dl, dd, h1, h2, h3, h4, h5, h6, hr, figure, p, pre {
+    margin: 0;
+  }
+
+  ol, ul, menu {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: inherit;
+  }
+
+  b, strong {
+    font-weight: bolder;
+  }
+
+  code, kbd, samp, pre {
+    font-family: var(--font-mono);
+    font-size: 1em;
+  }
+
+  hr {
+    height: 0;
+    color: inherit;
+    border-top-width: 1px;
+  }
+
+  table {
+    text-indent: 0;
+    border-color: inherit;
+    border-collapse: collapse;
+  }
+
+  button {
+    font: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  img, svg, video, canvas, audio, iframe, embed, object {
+    display: block;
+    vertical-align: middle;
+  }
+
+  img, video {
+    max-width: 100%;
+    height: auto;
   }
 }
 
-.animate {
-  @apply opacity-0 translate-y-3;
-  @apply transition-all duration-700 ease-out;
+/* -------------------------------------------------------------------- base */
+
+@layer base {
+  html {
+    overflow-y: scroll;
+    color-scheme: light;
+
+    &.dark {
+      color-scheme: dark;
+    }
+  }
+
+  ::selection {
+    background-color: rgb(101 116 58 / 0.2); /* olive at 20% */
+    color: #000;
+  }
+
+  html.dark ::selection {
+    background-color: rgb(122 139 90 / 0.25); /* olive-light at 25% */
+    color: #fff;
+  }
+
+  html,
+  body {
+    width: 100%;
+    height: 100%;
+  }
+
+  body {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--bg);
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  header {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 50;
+    padding-block: 1.25rem;
+    background-color: var(--header-bg);
+    backdrop-filter: blur(4px);
+    filter: saturate(2); /* kept from the old Tailwind `saturate-200`, a no-op on this grey header */
+  }
+
+  main {
+    flex: 1 1 0%;
+    padding-block: 8rem;
+  }
+
+  footer {
+    padding-block: 1.25rem;
+    font-size: var(--text-sm);
+    line-height: var(--text-sm-lh);
+  }
 }
 
-.animate.show {
-  @apply opacity-100 translate-y-0;
+/* -------------------------------------------------------------- components */
+
+@layer components {
+  .container {
+    max-width: 640px;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+
+  /* Vertical rhythm: every child after the first gets a top margin. */
+  .stack > * + * { margin-block: 1rem 0; }
+  .stack-xs > * + * { margin-block: 0.25rem 0; }
+  .stack-sm > * + * { margin-block: 0.5rem 0; }
+  .stack-md > * + * { margin-block: 1.5rem 0; }
+  .stack-lg > * + * { margin-block: 2.5rem 0; }
+  .stack-xl > * + * { margin-block: 4rem 0; }
+
+  .list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .split {
+    display: flex;
+    flex-wrap: wrap;
+    row-gap: 0.5rem;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .inline {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+  }
+
+  .semibold {
+    font-weight: 600;
+  }
+
+  .title {
+    font-weight: 600;
+    color: var(--text-strong);
+  }
+
+  .title-lg {
+    font-size: 1.5rem;
+    line-height: 2rem;
+  }
+
+  .small {
+    font-size: var(--text-sm);
+    line-height: var(--text-sm-lh);
+  }
+
+  .post-meta {
+    margin-block: 2.5rem;
+  }
+
+  .dateline {
+    gap: 0.375rem;
+  }
+
+  .muted {
+    font-size: var(--text-sm);
+    line-height: var(--text-sm-lh);
+    opacity: 0.75;
+  }
+
+  /* Text link (Link.astro) */
+  .link {
+    display: inline-block;
+    color: currentColor;
+    text-decoration-color: var(--underline);
+    transition: color 0.3s var(--ease), text-decoration-color 0.3s var(--ease);
+
+    &.underline {
+      text-decoration-line: underline;
+      text-underline-offset: 2px;
+    }
+
+    &:hover {
+      color: var(--text-strong);
+      text-decoration-color: var(--underline-hover);
+    }
+  }
+
+  /* Bordered box with an animated arrow: ArrowCard, BackToPrev, BackToTop */
+  .arrow-box {
+    position: relative;
+    display: flex;
+    flex-wrap: nowrap;
+    border: 1px solid var(--border);
+    border-radius: 0.25rem;
+    transition:
+      color 0.3s var(--ease),
+      background-color 0.3s var(--ease),
+      border-color 0.3s var(--ease);
+
+    &:hover {
+      background-color: var(--hover-bg);
+      color: var(--text-strong);
+    }
+
+    > svg {
+      position: absolute;
+      top: 50%;
+      width: 1rem;
+      height: 1rem;
+      transform: translateY(-50%);
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+    }
+
+    line,
+    polyline {
+      transition: transform 0.3s var(--ease);
+    }
+
+    line {
+      transform: translateX(0.5rem) scaleX(0);
+    }
+
+    polyline {
+      transform: translateX(0.25rem);
+    }
+
+    &:hover :is(line, polyline) {
+      transform: none;
+    }
+  }
+
+  .back-button {
+    width: fit-content;
+    padding: 0.375rem 0.75rem 0.375rem 1.75rem;
+
+    > svg {
+      left: 0.5rem;
+    }
+  }
+
+  #back-to-top {
+    padding-left: 2rem;
+
+    > svg {
+      transform: translateY(-50%) rotate(90deg);
+    }
+  }
+
+  html #back-to-top {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  html.scrolled #back-to-top {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .card {
+    padding: 0.75rem 2.5rem 0.75rem 1rem;
+    border-radius: 0.5rem;
+
+    > svg {
+      right: 0.5rem;
+      width: 1.25rem;
+      height: 1.25rem;
+    }
+
+    line {
+      transform: translateX(0.75rem) scaleX(0);
+    }
+
+    polyline {
+      transform: translateX(-0.25rem);
+    }
+  }
+
+  .card-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 0%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* Home page intro: photo above the text on mobile, beside it from 768px */
+  .hero {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .hero-photo {
+    flex-shrink: 0;
+    width: 8rem;
+    height: 8rem;
+    margin: 0 auto 1.5rem;
+    border-radius: 1rem;
+    object-fit: cover;
+  }
+
+  @media (width >= 768px) {
+    .hero {
+      flex-direction: row;
+      align-items: flex-start;
+      gap: 2rem;
+    }
+
+    .hero-photo {
+      width: 10rem;
+      height: 10rem;
+      margin: 0;
+    }
+  }
+
+  .site-footer {
+    .back-to-top-slot {
+      position: relative;
+
+      > * {
+        position: absolute;
+        right: 0;
+        top: -5rem;
+      }
+    }
+
+    .split {
+      flex-wrap: nowrap;
+    }
+
+    .socials {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      column-gap: 0.5rem;
+
+      > span {
+        display: flex;
+        align-items: center;
+        column-gap: 0.25rem;
+      }
+    }
+  }
+
+  .theme-toggle {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 9999px;
+
+    svg {
+      position: absolute;
+      transition: all 0.3s var(--ease);
+    }
+
+    &:hover svg {
+      stroke: var(--text-strong);
+    }
+  }
+
+  /* Staggered fade-in on page load (the script in Head.astro adds .show) */
+  .animate {
+    opacity: 0;
+    transform: translateY(0.75rem);
+    transition: all 0.7s cubic-bezier(0, 0, 0.2, 1);
+
+    &.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
 }
 
-html #back-to-top {
-  @apply opacity-0 pointer-events-none;
-}
+/* ------------------------------------------------------------------- prose */
+/* Long-form text inside <article>: Markdown pages and the About/Now/Contact
+ * copy. Sizes follow the Tailwind Typography defaults the site used before. */
 
-html.scrolled #back-to-top {
-  @apply opacity-100 pointer-events-auto;
+@layer prose {
+  article {
+    --prose-body: light-dark(#374151, #d1d5db);
+    --prose-bold: light-dark(#111827, #fff);
+    --prose-muted: light-dark(#6b7280, #9ca3af);
+    --prose-bullets: light-dark(#d1d5db, #4b5563);
+    --prose-rule: light-dark(#e5e7eb, #374151);
+    --prose-th-rule: light-dark(#d1d5db, #4b5563);
+    --prose-quote: light-dark(#111827, #f3f4f6);
+    --prose-pre: light-dark(#e5e7eb, #d1d5db);
+    --prose-pre-bg: light-dark(#1f2937, rgb(0 0 0 / 0.5));
+
+    color: var(--prose-body);
+    font-size: 1rem;
+    line-height: 1.75;
+
+    :where(p) {
+      margin-block: 1.25em;
+    }
+
+    :where(a) {
+      color: currentColor;
+      font-weight: 500;
+      text-decoration-line: underline;
+      text-underline-offset: 2px;
+      text-decoration-color: var(--underline);
+      transition: color 0.3s var(--ease), text-decoration-color 0.3s var(--ease);
+
+      &:hover {
+        color: var(--text-strong);
+        text-decoration-color: var(--underline-hover);
+      }
+    }
+
+    :where(strong) {
+      color: var(--prose-bold);
+      font-weight: 600;
+    }
+
+    :where(a, blockquote, thead th) strong {
+      color: inherit;
+    }
+
+    :where(h1, h2, h3, h4, h5, h6, th) {
+      color: var(--text-strong);
+      font-weight: 600;
+    }
+
+    :where(h1) {
+      font-size: 2.25em;
+      margin: 0 0 0.8888889em;
+      line-height: 1.1111111;
+    }
+
+    :where(h2) {
+      font-size: 1.5em;
+      margin: 2em 0 1em;
+      line-height: 1.3333333;
+    }
+
+    :where(h3) {
+      font-size: 1.25em;
+      margin: 1.6em 0 0.6em;
+      line-height: 1.6;
+    }
+
+    :where(h4) {
+      margin: 1.5em 0 0.5em;
+      line-height: 1.5;
+    }
+
+    :where(ul, ol) {
+      margin-block: 1.25em;
+      padding-inline-start: 1.625em;
+    }
+
+    :where(ul) {
+      list-style-type: disc;
+    }
+
+    :where(ol) {
+      list-style-type: decimal;
+    }
+
+    :where(li) {
+      margin-block: 0.5em;
+      padding-inline-start: 0.375em;
+    }
+
+    :where(ol > li)::marker {
+      color: var(--prose-muted);
+    }
+
+    :where(ul > li)::marker {
+      color: var(--prose-bullets);
+    }
+
+    :where(ul, ol) :where(ul, ol) {
+      margin-block: 0.75em;
+    }
+
+    :where(hr) {
+      border-color: var(--prose-rule);
+      margin-block: 3em;
+    }
+
+    :where(blockquote) {
+      font-weight: 500;
+      font-style: italic;
+      color: var(--prose-quote);
+      border-inline-start: 0.25rem solid var(--prose-rule);
+      quotes: "\201C" "\201D" "\2018" "\2019";
+      margin-block: 1.6em;
+      padding-inline-start: 1em;
+
+      p:first-of-type::before {
+        content: open-quote;
+      }
+
+      p:last-of-type::after {
+        content: close-quote;
+      }
+    }
+
+    :where(img) {
+      margin: auto;
+    }
+
+    :where(picture, figure) {
+      display: block;
+      margin-block: 2em;
+    }
+
+    :where(video) {
+      margin-block: 2em;
+    }
+
+    :where(figure > *),
+    :where(picture > img) {
+      margin-block: 0;
+    }
+
+    :where(figcaption) {
+      color: var(--prose-muted);
+      font-size: 0.875em;
+      line-height: 1.4285714;
+      margin-top: 0.8571429em;
+    }
+
+    :where(code) {
+      color: var(--prose-bold);
+      font-weight: 600;
+      font-size: 0.875em;
+
+      &::before,
+      &::after {
+        content: "`";
+      }
+    }
+
+    :where(a, h1, h2, h3, h4, blockquote, thead th) code {
+      color: inherit;
+    }
+
+    :where(pre) {
+      color: var(--prose-pre);
+      background-color: var(--prose-pre-bg);
+      overflow-x: auto;
+      font-weight: 400;
+      font-size: 0.875em;
+      line-height: 1.7142857;
+      margin-block: 1.7142857em;
+      border-radius: 0.375rem;
+      padding: 0.8571429em 1.1428571em;
+
+      code {
+        background-color: transparent;
+        border-width: 0;
+        border-radius: 0;
+        padding: 0;
+        font: inherit;
+        color: inherit;
+
+        &::before,
+        &::after {
+          content: none;
+        }
+      }
+    }
+
+    :where(table) {
+      width: 100%;
+      table-layout: auto;
+      margin-block: 2em;
+      font-size: 0.875em;
+      line-height: 1.7142857;
+    }
+
+    :where(thead) {
+      border-bottom: 1px solid var(--prose-th-rule);
+    }
+
+    :where(thead th) {
+      vertical-align: bottom;
+      padding: 0 0.5714286em 0.5714286em;
+    }
+
+    :where(tbody tr) {
+      border-bottom: 1px solid var(--prose-rule);
+
+      &:last-child {
+        border-bottom-width: 0;
+      }
+    }
+
+    :where(tbody td) {
+      vertical-align: baseline;
+      padding: 0.5714286em;
+    }
+
+    :where(th, td) {
+      text-align: start;
+
+      &:first-child {
+        padding-inline-start: 0;
+      }
+
+      &:last-child {
+        padding-inline-end: 0;
+      }
+    }
+
+    /* Last, so it overrides the margins above. */
+    :where(hr, h2, h3, h4) + * {
+      margin-top: 0;
+    }
+  }
 }

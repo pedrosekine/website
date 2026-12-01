@@ -57,9 +57,6 @@ const { title, description, image = "/og.jpg" } = Astro.props;
     const backToTop = document.getElementById("back-to-top");
     backToTop?.addEventListener("click", (event) => scrollToTop(event));
 
-    const backToPrev = document.getElementById("back-to-prev");
-    backToPrev?.addEventListener("click", () => window.history.back());
-
     const themeToggle = document.getElementById("theme-toggle");
     themeToggle?.addEventListener("click", () => {
       const isOverridden = localStorage.theme === "light" || localStorage.theme === "dark";

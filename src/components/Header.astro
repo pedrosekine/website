@@ -2,44 +2,25 @@
 import Container from "@components/Container.astro";
 import Link from "@components/Link.astro";
 import { SITE } from "@consts";
+
+const NAV = ["about", "work", "projects", "writing", "now"];
 ---
 
 <header>
   <Container>
-    <div class="flex flex-wrap gap-y-2 justify-between">
+    <div class="split">
       <Link href="/" underline={false}>
-        <div class="font-semibold">
+        <div class="semibold">
           {SITE.NAME}
         </div>
       </Link>
-      <nav class="flex gap-1">
-        <Link href="/about">
-          about
-        </Link>
-        <span>
-          {`/`}
-        </span>
-        <Link href="/work">
-          work
-        </Link>
-        <span>
-          {`/`}
-        </span>
-        <Link href="/projects">
-          projects
-        </Link>
-        <span>
-          {`/`}
-        </span>
-        <Link href="/writing">
-          writing
-        </Link>
-        <span>
-          {`/`}
-        </span>
-        <Link href="/now">
-          now
-        </Link>
+      <nav class="inline">
+        {NAV.map((item, i) => (
+          <>
+            {i > 0 && <span>/</span>}
+            <Link href={`/${item}`}>{item}</Link>
+          </>
+        ))}
       </nav>
     </div>
   </Container>
