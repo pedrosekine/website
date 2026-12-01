@@ -9,12 +9,12 @@ export const SITE: Site = {
 
 export const HOME: Metadata = {
   TITLE: "Home",
-  DESCRIPTION: "Pedro Marin Sekine — product, design, technology and communication. Based in Linz, Austria.",
+  DESCRIPTION: "Pedro Marin Sekine works across product, design, technology and communication. Based in Linz, Austria.",
 };
 
 export const ABOUT: Metadata = {
   TITLE: "About",
-  DESCRIPTION: "About Pedro Marin Sekine — background, work, and what drives me.",
+  DESCRIPTION: "Pedro Marin Sekine's background, his work, and what drives him.",
 };
 
 export const WRITING: Metadata = {
